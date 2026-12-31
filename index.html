@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr" data-theme="dark" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Scannez vos QR codes depuis une image ou une URL. Rapide, simple, gratuit et sans envoi de vos images à un serveur.">
+<title>QR.NOIR — Lecteur de QR codes en ligne</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ff334e">
+<link rel="canonical" href="https://qr-noir.invalid/">
+<!-- Open Graph : aperçu Discord et autres réseaux -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="QR.NOIR">
+<meta property="og:title" content="QR.NOIR — Lecteur de QR codes en ligne">
+<meta property="og:description" content="Scannez vos QR codes depuis une image ou une URL. Rapide, simple, gratuit et sans envoi de vos images à un serveur.">
+<meta property="og:url" content="https://qr-noir.invalid/">
+<meta property="og:image" content="https://qr-noir.invalid/og-image.png">
+<meta property="og:image:secure_url" content="https://qr-noir.invalid/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QR.NOIR : Un scan. Tout se révèle. Visuel noir, blanc et rouge avec un motif de QR code.">
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR.NOIR — Lecteur de QR codes en ligne">
+<meta name="twitter:description" content="Scannez vos QR codes depuis une image ou une URL. Rapide, simple, gratuit et sans envoi de vos images à un serveur.">
+<meta name="twitter:image" content="https://qr-noir.invalid/og-image.png">
+<meta name="twitter:image:alt" content="QR.NOIR : Un scan. Tout se révèle. Visuel noir, blanc et rouge avec un motif de QR code.">
+<link rel="stylesheet" href="style.css">
+<script defer src="jsQR.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-inner"><a class="brand" href="./" aria-label="QR Noir accueil"><span class="logo"><i></i><i></i><i></i><b></b></span><span>QR<span class="red">.</span>NOIR</span></a><button type="button" class="theme" id="theme" aria-label="Activer le mode clair" title="Changer de thème"><span id="themeIcon">☾</span><span id="themeName">Mode sombre</span></button></div></header>
+<main>
+<section class="hero"><div class="eyebrow"><span class="dot"></span> LECTEUR DE QR CODES</div><h1>Un scan.<br><em>Tout se révèle.</em></h1><p>Importez une image ou collez son URL pour révéler le contenu de n’importe quel QR code.</p></section>
+<div class="workspace">
+<section class="panel source">
+<div class="panel-title"><span class="mini-icon">⊞</span><h2>Scanner un QR code</h2></div>
+<div class="tabs" role="tablist" aria-label="Source du QR code"><button id="uploadTab" class="tab active" role="tab" aria-selected="true" aria-controls="uploadPanel"><span>↥</span> Importer une image</button><button id="urlTab" class="tab" role="tab" aria-selected="false" aria-controls="urlPanel"><span>◎</span> Depuis une URL</button></div>
+<div id="uploadPanel" role="tabpanel" aria-labelledby="uploadTab">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Importer une image de QR code">
+<div class="upload-mark"><span>↑</span></div>
+<strong>Glissez votre image ici</strong><span>ou cliquez pour parcourir vos fichiers</span>
+<button class="secondary" id="choose" type="button">Choisir une image</button>
+<small>PNG, JPG, WEBP, GIF · 15 Mo max.</small>
+<input type="file" id="file" accept="image/*" hidden></div></div>
+<div id="urlPanel" role="tabpanel" aria-labelledby="urlTab" hidden>
+<form id="urlForm"><label for="url">Adresse de l’image</label><input id="url" type="url" placeholder="https://exemple.com/qr.png" required><p class="hint">Utilisez un lien direct vers une image de QR code. Le site source doit autoriser son chargement.</p><button class="primary" type="submit">Scanner l’URL <span>⌗</span></button></form></div>
+<div class="demo-row"><span>Pas de QR code sous la main ?</span><button id="demo" class="text-btn" type="button">Tester un exemple <span>↗</span></button></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+<section class="panel preview">
+<div class="panel-title"><span class="mini-icon">⌗</span><h2>Aperçu & résultat</h2><span class="state" id="state">En attente</span></div>
+<div class="stage" id="stage"><div class="scan-target" id="placeholder"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><div class="fakeqr"><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b></div><div class="beam"></div></div><canvas id="canvas" hidden></canvas><div class="stage-label" id="stageLabel">Votre image apparaîtra ici</div></div>
+<div class="result"><div class="result-head"><label for="result">CONTENU DÉCODÉ</label><span id="kind" class="kind"></span></div><textarea id="result" rows="2" readonly placeholder="Le résultat du scan s’affichera ici…"></textarea><div class="result-actions"><button class="secondary" id="copy" disabled type="button">▣ &nbsp; Copier</button><a class="secondary" id="open" hidden rel="noopener noreferrer" target="_blank">Ouvrir le lien ↗</a><button id="reset" class="icon-btn" type="button" title="Effacer" aria-label="Effacer le scan" disabled>↺</button></div></div>
+</section></div>
+<footer><span><span class="lock">♢</span> Décodage local · Vos images ne sont pas envoyées à un serveur de traitement.</span><span>QR<span class="red">.</span>NOIR</span></footer>
+</main></body></html>
